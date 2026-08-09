@@ -216,3 +216,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Build artifact produced by `make submission` — regenerate, do not commit.
+weather-intelligence-submission.zip

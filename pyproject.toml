@@ -1,0 +1,38 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+exclude = [".venv", ".git", "__pycache__", ".pytest_cache", ".ruff_cache", ".mypy_cache"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "ISC", "BLE", "C4"]
+ignore = [
+    "E501",    # line length is handled by the formatter, not the linter
+    "ISC001",  # conflicts with the formatter
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Databricks notebooks run inside a runtime that injects `dbutils`, `spark` and
+# `display` as globals, and require `%pip install` + restartPython before their
+# imports. Both are correct here and neither is resolvable by static analysis.
+"notebooks/*.py" = ["F821", "E402"]
+# Both modules must set HuggingFace cache environment variables before importing
+# sentence-transformers, and benchmark_index.py must fix sys.path before importing
+# repo modules when run as a bare script. Imports genuinely cannot come first.
+"embeddings.py" = ["E402"]
+# ISC004: the generated benchmark report is built from lists of long prose
+# strings wrapped across lines for readability. Every item is comma-terminated
+# (the missing-comma bug ISC004 exists to catch is not present); parenthesizing
+# each one would add noise without adding safety.
+"scripts/benchmark_index.py" = ["E402", "ISC004"]
+# Tests may shadow names and use assert-heavy style. BLE001: several tests
+# deliberately catch bare Exception to assert that a failure path does NOT
+# raise, which is the behaviour under test. SIM117: nested `with` blocks are
+# often clearer in tests where each context is a separate piece of setup.
+"tests/*.py" = ["B011", "BLE001", "SIM117"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: requires a reachable Postgres (set LAKEBASE_URL); skipped by default",
+]
+filterwarnings = ["ignore::DeprecationWarning"]
