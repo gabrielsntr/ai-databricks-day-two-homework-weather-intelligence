@@ -1,0 +1,238 @@
+{
+  "@context": [
+    "https://geojson.org/geojson-ld/geojson-context.jsonld",
+    {
+      "@version": "1.1",
+      "wx": "https://api.weather.gov/ontology#",
+      "@vocab": "https://api.weather.gov/ontology#"
+    }
+  ],
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.176edb97a18a416107b4f049f75cfe45fee788ed.001.1",
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.176edb97a18a416107b4f049f75cfe45fee788ed.001.1",
+        "@type": "wx:Alert",
+        "id": "urn:oid:2.49.0.1.840.0.176edb97a18a416107b4f049f75cfe45fee788ed.001.1",
+        "areaDesc": "Jefferson; Wayne; Edwards; Wabash; Perry; Franklin; Hamilton; White; Jackson; Williamson; Saline; Gallatin; Union; Johnson; Pope; Hardin; Alexander; Pulaski; Massac; Gibson; Pike; Posey; Vanderburgh; Warrick; Spencer; Fulton; Hickman; Carlisle; Ballard; McCracken; Graves; Livingston; Marshall; Calloway; Crittenden; Lyon; Trigg; Caldwell; Union; Webster; Hopkins; Christian; Henderson; Daviess; McLean; Muhlenberg; Todd; Perry; Bollinger; Cape Girardeau; Wayne; Carter; Ripley; Butler; Stoddard; Scott; Mississippi; New Madrid",
+        "geocode": {
+          "SAME": [
+            "017081",
+            "017191",
+            "017047"
+          ],
+          "UGC": [
+            "ILZ075",
+            "ILZ076",
+            "ILZ077"
+          ]
+        },
+        "affectedZones": [
+          "https://api.weather.gov/zones/forecast/ILZ075",
+          "https://api.weather.gov/zones/forecast/ILZ076",
+          "https://api.weather.gov/zones/forecast/ILZ077",
+          "https://api.weather.gov/zones/forecast/ILZ078",
+          "https://api.weather.gov/zones/forecast/ILZ080",
+          "https://api.weather.gov/zones/forecast/ILZ081",
+          "https://api.weather.gov/zones/forecast/ILZ082",
+          "https://api.weather.gov/zones/forecast/ILZ083",
+          "https://api.weather.gov/zones/forecast/ILZ084",
+          "https://api.weather.gov/zones/forecast/ILZ085",
+          "https://api.weather.gov/zones/forecast/ILZ086",
+          "https://api.weather.gov/zones/forecast/ILZ087",
+          "https://api.weather.gov/zones/forecast/ILZ088",
+          "https://api.weather.gov/zones/forecast/ILZ089",
+          "https://api.weather.gov/zones/forecast/ILZ090",
+          "https://api.weather.gov/zones/forecast/ILZ091",
+          "https://api.weather.gov/zones/forecast/ILZ092",
+          "https://api.weather.gov/zones/forecast/ILZ093",
+          "https://api.weather.gov/zones/forecast/ILZ094",
+          "https://api.weather.gov/zones/forecast/INZ081",
+          "https://api.weather.gov/zones/forecast/INZ082",
+          "https://api.weather.gov/zones/forecast/INZ085",
+          "https://api.weather.gov/zones/forecast/INZ086",
+          "https://api.weather.gov/zones/forecast/INZ087",
+          "https://api.weather.gov/zones/forecast/INZ088",
+          "https://api.weather.gov/zones/forecast/KYZ001",
+          "https://api.weather.gov/zones/forecast/KYZ002",
+          "https://api.weather.gov/zones/forecast/KYZ003",
+          "https://api.weather.gov/zones/forecast/KYZ004",
+          "https://api.weather.gov/zones/forecast/KYZ005",
+          "https://api.weather.gov/zones/forecast/KYZ006",
+          "https://api.weather.gov/zones/forecast/KYZ007",
+          "https://api.weather.gov/zones/forecast/KYZ008",
+          "https://api.weather.gov/zones/forecast/KYZ009",
+          "https://api.weather.gov/zones/forecast/KYZ010",
+          "https://api.weather.gov/zones/forecast/KYZ011",
+          "https://api.weather.gov/zones/forecast/KYZ012",
+          "https://api.weather.gov/zones/forecast/KYZ013",
+          "https://api.weather.gov/zones/forecast/KYZ014",
+          "https://api.weather.gov/zones/forecast/KYZ015",
+          "https://api.weather.gov/zones/forecast/KYZ016",
+          "https://api.weather.gov/zones/forecast/KYZ017",
+          "https://api.weather.gov/zones/forecast/KYZ018",
+          "https://api.weather.gov/zones/forecast/KYZ019",
+          "https://api.weather.gov/zones/forecast/KYZ020",
+          "https://api.weather.gov/zones/forecast/KYZ021",
+          "https://api.weather.gov/zones/forecast/KYZ022",
+          "https://api.weather.gov/zones/forecast/MOZ076",
+          "https://api.weather.gov/zones/forecast/MOZ086",
+          "https://api.weather.gov/zones/forecast/MOZ087",
+          "https://api.weather.gov/zones/forecast/MOZ100",
+          "https://api.weather.gov/zones/forecast/MOZ107",
+          "https://api.weather.gov/zones/forecast/MOZ108",
+          "https://api.weather.gov/zones/forecast/MOZ109",
+          "https://api.weather.gov/zones/forecast/MOZ110",
+          "https://api.weather.gov/zones/forecast/MOZ111",
+          "https://api.weather.gov/zones/forecast/MOZ112",
+          "https://api.weather.gov/zones/forecast/MOZ114"
+        ],
+        "references": [
+          {
+            "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b768b2f33a648ddfc4d9644a343c256f6067aa12.001.1",
+            "identifier": "urn:oid:2.49.0.1.840.0.b768b2f33a648ddfc4d9644a343c256f6067aa12.001.1",
+            "sender": "w-nws.webmaster@noaa.gov",
+            "sent": "2026-08-09T00:29:00-05:00"
+          }
+        ],
+        "sent": "2026-08-09T10:28:00-05:00",
+        "effective": "2026-08-09T10:28:00-05:00",
+        "onset": "2026-08-09T12:00:00-05:00",
+        "expires": "2026-08-10T07:00:00-05:00",
+        "ends": "2026-08-12T20:00:00-05:00",
+        "status": "Actual",
+        "messageType": "Update",
+        "category": "Met",
+        "severity": "Moderate",
+        "certainty": "Likely",
+        "urgency": "Expected",
+        "event": "Heat Advisory",
+        "sender": "w-nws.webmaster@noaa.gov",
+        "senderName": "NWS Paducah KY",
+        "headline": "Heat Advisory issued August 9 at 10:28AM CDT until August 12 at 8:00PM CDT by NWS Paducah KY",
+        "description": "* WHAT...Heat index values around or in excess of 100 degrees daily;\nlocalized values up to near 110 degrees possible Monday and\nTuesday.\n\n* WHERE...All of southern Illinois, southwest Indiana, western\nKentucky, and southeast Missouri.\n\n* WHEN...Until 8 PM CDT /9 PM EDT/ Wednesday.\n\n* IMPACTS...Hot temperatures and high humidity may cause heat\nillnesses.\n\n* ADDITIONAL DETAILS...Peak heat index values will be closer to 100\ndegrees today. Dangerous heat and humidity may also extend into\nThursday depending upon the timing of a cold front.",
+        "instruction": "Drink plenty of fluids, stay in an air-conditioned room, stay out of\nthe sun, and check up on relatives and neighbors.",
+        "response": "Execute",
+        "note": null,
+        "parameters": {
+          "AWIPSidentifier": [
+            "NPWPAH"
+          ],
+          "WMOidentifier": [
+            "WWUS73 KPAH 091528"
+          ],
+          "NWSheadline": [
+            "HEAT ADVISORY REMAINS IN EFFECT UNTIL 8 PM CDT /9 PM EDT/ WEDNESDAY"
+          ],
+          "BLOCKCHANNEL": [
+            "EAS",
+            "NWEM",
+            "CMAS"
+          ],
+          "VTEC": [
+            "/O.CON.KPAH.HT.Y.0008.260809T1700Z-260813T0100Z/"
+          ],
+          "eventEndingTime": [
+            "2026-08-12T20:00:00-05:00"
+          ]
+        },
+        "scope": "Public",
+        "code": "IPAWSv1.0",
+        "language": "en-US",
+        "web": "http://www.weather.gov",
+        "eventCode": {
+          "SAME": [
+            "NWS"
+          ],
+          "NationalWeatherService": [
+            "HTY"
+          ]
+        }
+      }
+    },
+    {
+      "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d9500655396df1d17d775872175b7bf20e65ec93.001.1",
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d9500655396df1d17d775872175b7bf20e65ec93.001.1",
+        "@type": "wx:Alert",
+        "id": "urn:oid:2.49.0.1.840.0.d9500655396df1d17d775872175b7bf20e65ec93.001.1",
+        "areaDesc": "Lake, IL; McHenry, IL",
+        "geocode": {
+          "SAME": [
+            "017097",
+            "017111"
+          ],
+          "UGC": [
+            "ILC097",
+            "ILC111"
+          ]
+        },
+        "affectedZones": [
+          "https://api.weather.gov/zones/county/ILC097",
+          "https://api.weather.gov/zones/county/ILC111"
+        ],
+        "references": [],
+        "sent": "2026-08-09T09:46:00-05:00",
+        "effective": "2026-08-09T09:46:00-05:00",
+        "onset": "2026-08-09T09:46:00-05:00",
+        "expires": "2026-08-09T14:00:00-05:00",
+        "ends": "2026-08-09T14:00:00-05:00",
+        "status": "Actual",
+        "messageType": "Alert",
+        "category": "Met",
+        "severity": "Severe",
+        "certainty": "Possible",
+        "urgency": "Future",
+        "event": "Severe Thunderstorm Watch",
+        "sender": "w-nws.webmaster@noaa.gov",
+        "senderName": "NWS Chicago IL",
+        "headline": "Severe Thunderstorm Watch issued August 9 at 9:46AM CDT until August 9 at 2:00PM CDT by NWS Chicago IL",
+        "description": "THE NATIONAL WEATHER SERVICE HAS ISSUED SEVERE THUNDERSTORM WATCH\n546 IN EFFECT UNTIL 2 PM CDT THIS AFTERNOON FOR THE FOLLOWING\nAREAS\n\nIN ILLINOIS THIS WATCH INCLUDES 2 COUNTIES\n\nIN NORTHEAST ILLINOIS\n\nLAKE IL               MCHENRY\n\nTHIS INCLUDES THE CITIES OF ALGONQUIN, BUFFALO GROVE,\nCRYSTAL LAKE, GURNEE, MCHENRY, MUNDELEIN, WAUKEGAN,\nAND WOODSTOCK.",
+        "instruction": null,
+        "response": "Monitor",
+        "note": null,
+        "parameters": {
+          "AWIPSidentifier": [
+            "WCNLOT"
+          ],
+          "WMOidentifier": [
+            "WWUS63 KLOT 091446"
+          ],
+          "BLOCKCHANNEL": [
+            "EAS",
+            "NWEM",
+            "CMAS"
+          ],
+          "EAS-ORG": [
+            "WXR"
+          ],
+          "VTEC": [
+            "/O.NEW.KLOT.SV.A.0546.260809T1446Z-260809T1900Z/"
+          ],
+          "eventEndingTime": [
+            "2026-08-09T14:00:00-05:00"
+          ]
+        },
+        "scope": "Public",
+        "code": "IPAWSv1.0",
+        "language": "en-US",
+        "web": "http://www.weather.gov",
+        "eventCode": {
+          "SAME": [
+            "SVA"
+          ],
+          "NationalWeatherService": [
+            "SVA"
+          ]
+        }
+      }
+    }
+  ],
+  "title": "Current watches, warnings, and advisories for Illinois",
+  "updated": "2026-08-09T15:30:00+00:00"
+}

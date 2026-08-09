@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weather Retrieval Console</title>
+  <meta name="description" content="Semantic search console over NWS alerts, forecasts, and area forecast discussions." />
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to search</a>
+
+  <header class="app-header">
+    <div class="app-header__inner">
+      <div class="brand">
+        <span class="brand__name">Weather Retrieval Console</span>
+        <span class="brand__tag">Semantic search over NWS alerts, forecasts &amp; discussions</span>
+      </div>
+
+      <div class="status-pill" id="statusPill" data-state="loading" role="status" aria-live="polite">
+        <span class="status-pill__dot" aria-hidden="true"></span>
+        <span id="statusText">Checking index&hellip;</span>
+        <span class="status-pill__stats" id="statusStats" hidden>
+          <span id="statDocs" title="Documents">-</span>
+          <span id="statChunks" title="Chunks">-</span>
+          <span id="statCoverage" title="Embedding coverage">-</span>
+          <span id="statSync" title="Last sync">-</span>
+        </span>
+        <button type="button" class="status-refresh" id="statusRefresh" aria-label="Refresh index status">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.87M13.5 2.5v3.6h-3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" id="main">
+    <div class="main-col">
+
+      <!-- Search panel -->
+      <section class="panel" aria-labelledby="searchHeading">
+        <div class="panel__header">
+          <h2 class="panel__title" id="searchHeading">Search</h2>
+        </div>
+        <div class="panel__body">
+          <form id="searchForm" novalidate>
+            <div class="search-row">
+              <div class="field field--query">
+                <label class="field__label" for="queryInput">Query</label>
+                <input
+                  class="input"
+                  id="queryInput"
+                  name="query"
+                  type="text"
+                  placeholder="e.g. flash flood risk this weekend"
+                  maxlength="1000"
+                  autocomplete="off"
+                  required
+                />
+                <span class="field__error" id="queryError" role="alert">Enter a query to search.</span>
+              </div>
+
+              <div class="field field--topk">
+                <label class="field__label" for="topKInput">Top K</label>
+                <div class="stepper">
+                  <button type="button" class="stepper__btn" id="topKDown" aria-label="Decrease top K">&minus;</button>
+                  <input
+                    class="mono"
+                    id="topKInput"
+                    name="top_k"
+                    type="number"
+                    inputmode="numeric"
+                    min="1"
+                    max="20"
+                    step="1"
+                    value="5"
+                  />
+                  <button type="button" class="stepper__btn" id="topKUp" aria-label="Increase top K">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field__label" id="sourceTypeLabel">Source type</span>
+              <div class="segmented" role="group" aria-labelledby="sourceTypeLabel" id="sourceTypeGroup">
+                <button type="button" class="segmented__option" data-value="" aria-pressed="true">All</button>
+                <button type="button" class="segmented__option" data-value="alert" aria-pressed="false">Alerts</button>
+                <button type="button" class="segmented__option" data-value="forecast" aria-pressed="false">Forecasts</button>
+                <button type="button" class="segmented__option" data-value="discussion" aria-pressed="false">Discussions</button>
+              </div>
+            </div>
+
+            <div class="field" style="flex-direction: row; align-items: center; justify-content: space-between; margin-top: var(--space-4);">
+              <label class="toggle" for="explainToggle">
+                <input type="checkbox" id="explainToggle" />
+                <span class="toggle__track" aria-hidden="true"></span>
+                <span class="toggle__label">Explain results</span>
+              </label>
+              <button type="submit" class="btn btn--primary" id="searchSubmit">Search</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Summary card mounts here -->
+      <div id="summaryMount"></div>
+
+      <!-- Results -->
+      <section aria-labelledby="resultsHeading">
+        <div class="results-meta">
+          <h2 class="visually-hidden" id="resultsHeading">Results</h2>
+          <span class="results-meta__count" id="resultsCount"></span>
+          <span class="mono" id="resultsTiming"></span>
+        </div>
+
+        <div id="resultsRegion" aria-live="polite" aria-atomic="false">
+          <div class="state-block" id="resultsIdle">
+            <svg class="state-block__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke-linecap="round"/>
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+            </svg>
+            <p class="state-block__title">Nothing searched yet</p>
+            <p class="state-block__body">Run a query above to see ranked passages from ingested alerts, forecasts, and discussions.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="side-col">
+      <!-- Ingest drawer -->
+      <section class="panel drawer" id="ingestDrawer" data-open="false" aria-labelledby="ingestHeading">
+        <button type="button" class="drawer__toggle" id="ingestToggle" aria-expanded="false" aria-controls="ingestBody">
+          <span class="drawer__toggle-title" id="ingestHeading">Ingest</span>
+          <svg class="drawer__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="drawer__body" id="ingestBody">
+          <form id="syncForm">
+            <div class="field">
+              <label class="field__label" for="locationInput">Locations</label>
+              <input
+                class="input"
+                id="locationInput"
+                type="text"
+                placeholder="City, ST or lat,lon, then press Enter to add"
+                autocomplete="off"
+              />
+              <span class="field__hint">Defaults to the server's configured locations if none are added.</span>
+              <div class="location-chips" id="locationChips"></div>
+            </div>
+
+            <div class="field">
+              <span class="field__label">Source types</span>
+              <div class="checkbox-row">
+                <label class="checkbox">
+                  <input type="checkbox" name="source_types" value="alert" checked />
+                  Alerts
+                </label>
+                <label class="checkbox">
+                  <input type="checkbox" name="source_types" value="forecast" checked />
+                  Forecasts
+                </label>
+                <label class="checkbox">
+                  <input type="checkbox" name="source_types" value="discussion" checked />
+                  Discussions
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="limitInput">Limit per location</label>
+              <input class="input mono" id="limitInput" type="number" min="1" max="200" step="1" value="50" />
+            </div>
+
+            <div class="drawer-actions">
+              <button type="submit" class="btn btn--primary btn--block" id="syncSubmit">Sync</button>
+            </div>
+          </form>
+
+          <div class="sync-result" id="syncResult">
+            <div class="sync-result__stats" id="syncStats"></div>
+            <ul class="error-list" id="syncErrors" hidden></ul>
+            <div class="drawer-actions">
+              <button type="button" class="btn btn--secondary btn--block" id="embedSubmit">Embed synced documents</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Benchmark panel -->
+      <section class="panel drawer" id="benchmarkDrawer" data-open="false" aria-labelledby="benchmarkHeading">
+        <button type="button" class="drawer__toggle" id="benchmarkToggle" aria-expanded="false" aria-controls="benchmarkBody">
+          <span class="drawer__toggle-title" id="benchmarkHeading">Benchmark</span>
+          <svg class="drawer__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="drawer__body" id="benchmarkBody">
+          <p class="field__hint">Compares HNSW-indexed search against an exact scan. It drops and rebuilds the index, so do not run this against a shared database casually.</p>
+
+          <div class="field" style="margin-top: var(--space-4);">
+            <label class="field__label" for="runsInput">Runs per query</label>
+            <input class="input mono" id="runsInput" type="number" min="1" max="50" step="1" value="5" />
+          </div>
+
+          <button type="button" class="btn btn--secondary btn--block" id="benchmarkStart" style="margin-top: var(--space-3);">
+            Run benchmark
+          </button>
+
+          <div class="confirm-box" id="benchmarkConfirm">
+            <p class="confirm-box__text"><strong>This rebuilds the HNSW index.</strong> Query latency will be affected while it runs. Continue?</p>
+            <div class="confirm-box__actions">
+              <button type="button" class="btn btn--danger btn--sm" id="benchmarkConfirmYes">Yes, run benchmark</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="benchmarkConfirmNo">Cancel</button>
+            </div>
+          </div>
+
+          <div id="benchmarkResult"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    Retrieval console for a pgvector-backed RAG pipeline over api.weather.gov text. Runs entirely offline, with no external requests.
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

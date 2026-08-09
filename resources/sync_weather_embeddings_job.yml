@@ -1,0 +1,67 @@
+# Databricks Workflow that runs notebooks/ingest_weather_embeddings.py on a
+# schedule. The notebook harvests alerts, forecasts, and area forecast
+# discussions from api.weather.gov for the configured locations, upserts them
+# into weather_documents, and embeds anything not embedded yet into
+# weather_embeddings. Stretch goal 3 (scheduled re-sync).
+#
+# Deploy: databricks bundle deploy -t dev
+# Run once manually: databricks bundle run sync_weather_embeddings_job -t dev
+
+resources:
+  jobs:
+    sync_weather_embeddings_job:
+      name: "[${bundle.target}] Sync Weather Embeddings"
+
+      # Every 30 minutes - alerts move fast, so this job runs far more often
+      # than the reference news job's once-daily schedule.
+      schedule:
+        quartz_cron_expression: "0 0/30 * * * ?"
+        timezone_id: "UTC"
+        pause_status: PAUSED  # flip to UNPAUSED once you've validated a manual run
+
+      email_notifications:
+        on_failure:
+          - ${workspace.current_user.userName}
+
+      max_concurrent_runs: 1
+
+      job_clusters:
+        # Single-node cluster: the notebook does plain psycopg2 + sentence-
+        # transformers work (HTTP fetch, chunk, embed, upsert) - there is no
+        # Spark work to distribute across executors, so a worker fleet would
+        # just sit idle. num_workers: 0 requires the spark_conf and
+        # custom_tags below or `databricks bundle validate` flags the
+        # cluster as misconfigured.
+        - job_cluster_key: default_cluster
+          new_cluster:
+            spark_version: "15.4.x-scala2.12"
+            node_type_id: "i3.xlarge"
+            num_workers: 0
+            data_security_mode: SINGLE_USER
+            spark_conf:
+              spark.databricks.cluster.profile: singleNode
+              spark.master: local[*]
+            custom_tags:
+              ResourceClass: SingleNode
+
+      tasks:
+        - task_key: sync_weather_embeddings
+          job_cluster_key: default_cluster
+          notebook_task:
+            notebook_path: ../notebooks/ingest_weather_embeddings.py
+            base_parameters:
+              documents_table_name: "weather_documents"
+              embeddings_table_name: "weather_embeddings"
+              embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+              lakebase_secret_scope: "database"
+              lakebase_secret_key: "lakebase-url"
+              locations: "Chicago, IL;Austin, TX;Miami, FL;Denver, CO"
+              source_types: "alert,forecast,discussion"
+              fetch_limit: "50"
+              nws_base_url: "https://api.weather.gov"
+              nws_user_agent: "weather-intelligence/1.0 (gabriel.bressan@talentify.io)"
+              nws_alert_scope: "state"
+              max_requests_per_minute: "30"
+              chunk_size: "800"
+              chunk_overlap: "100"
+              embed_batch_size: "32"

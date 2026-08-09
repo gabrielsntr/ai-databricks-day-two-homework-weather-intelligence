@@ -1,0 +1,26 @@
+{
+  "@context": {
+    "@version": "1.1",
+    "@vocab": "https://api.weather.gov/ontology#"
+  },
+  "@graph": [
+    {
+      "@id": "https://api.weather.gov/products/13cb86d1-8dc7-4a1e-8832-18b6f8753f84",
+      "id": "13cb86d1-8dc7-4a1e-8832-18b6f8753f84",
+      "wmoCollectiveId": "FXUS63",
+      "issuingOffice": "KLOT",
+      "issuanceTime": "2026-08-09T14:55:00+00:00",
+      "productCode": "AFD",
+      "productName": "Area Forecast Discussion"
+    },
+    {
+      "@id": "https://api.weather.gov/products/79f332ee-aa14-4e77-ae56-6aaa90f160c5",
+      "id": "79f332ee-aa14-4e77-ae56-6aaa90f160c5",
+      "wmoCollectiveId": "FXUS63",
+      "issuingOffice": "KLOT",
+      "issuanceTime": "2026-08-09T11:36:00+00:00",
+      "productCode": "AFD",
+      "productName": "Area Forecast Discussion"
+    }
+  ]
+}
